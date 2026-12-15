@@ -1,5 +1,10 @@
 # RAWmakase Web Gallery
 
+<p>
+  <a href="https://github.com/pch/rawmakase"><img src="docs/images/rawmakase.svg" width="72" height="72" alt="RAWmakase"></a><br>
+  <sub>An extension for <a href="https://github.com/pch/rawmakase">RAWmakase</a>, made separately from the app.</sub>
+</p>
+
 Export from [RAWmakase](https://github.com/pch/rawmakase) straight into a client gallery: a full-screen cover, a grid of the photos, a full-screen viewer with a slideshow, and favorites your client sends back.
 
 **[See the live demo](https://boredmarcin.github.io/rawmakase-gallery/)**
@@ -63,4 +68,4 @@ The photos in the demo and on this page are under CC0, from Unsplash through Wik
 
 ## License
 
-MIT. The bundled Montserrat font is under the SIL Open Font License 1.1 (`assets/fonts/OFL.txt`).
+MIT. The bundled Montserrat font is under the SIL Open Font License 1.1 (`assets/fonts/OFL.txt`). The RAWmakase logo in `docs/images/rawmakase.svg` comes from [pch/rawmakase](https://github.com/pch/rawmakase) (MIT, RAWmakase contributors).

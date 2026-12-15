@@ -1,7 +1,7 @@
 [extension]
 id = "pro.stanczak.web-gallery"
 name = "Web Gallery"
-version = "0.4.0"
+version = "0.5.0"
 rawmakase = ">=0.9"
 api = 4
 license = "MIT"
@@ -45,6 +45,13 @@ name = "Contact e-mail"
 help = "Where the client sends their favorites"
 control = "text"
 default = ""
+
+[[export-destination.option]]
+id = "design"
+name = "Design"
+help = "The cover, colors and type of the page"
+control = { choice = ["Light", "Dark", "Classic", "Split", "Minimal"] }
+default = "Light"
 
 [[export-destination.option]]
 id = "layout"

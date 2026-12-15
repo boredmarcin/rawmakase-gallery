@@ -3,7 +3,8 @@ use rawmakase_gallery::{Options, build, jpegs_in};
 use std::path::PathBuf;
 
 const USAGE: &str = "usage: rawmakase-gallery <folder or JPEGs…> -o <out> [--title T] [--subtitle S] \
-[--author A] [--email E] [--layout masonry|grid|column] [--cover N]";
+[--author A] [--email E] [--layout masonry|grid|column] \
+[--design light|dark|classic|split|minimal] [--cover N]";
 
 fn main() -> Result<()> {
     let mut args = std::env::args().skip(1);
@@ -22,6 +23,7 @@ fn main() -> Result<()> {
             "--author" => options.author = value()?,
             "--email" => options.email = value()?,
             "--layout" => options.layout = value()?.parse()?,
+            "--design" => options.design = value()?.parse()?,
             "--cover" => options.cover = value()?.parse::<usize>()?.saturating_sub(1),
             "-h" | "--help" => {
                 println!("{USAGE}");

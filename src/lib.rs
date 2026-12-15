@@ -47,6 +47,36 @@ impl std::str::FromStr for Layout {
     }
 }
 
+/// The look of the whole page: its cover, colors and type.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Design {
+    /// White, a full-screen cover with the title at its bottom left.
+    Light,
+    /// Near black, so the photos stand out.
+    Dark,
+    /// Warm off-white and a serif title, centered on the cover.
+    Classic,
+    /// The cover photo on one half, the title beside it.
+    Split,
+    /// No cover photo: a small title over the photos.
+    Minimal,
+}
+
+impl std::str::FromStr for Design {
+    type Err = anyhow::Error;
+    fn from_str(s: &str) -> Result<Self> {
+        Ok(match s {
+            "light" => Self::Light,
+            "dark" => Self::Dark,
+            "classic" => Self::Classic,
+            "split" => Self::Split,
+            "minimal" => Self::Minimal,
+            _ => bail!("unknown design {s:?}: light, dark, classic, split or minimal"),
+        })
+    }
+}
+
 #[derive(Clone, Debug)]
 pub struct Options {
     pub title: String,
@@ -57,6 +87,7 @@ pub struct Options {
     /// Where a client's favourites go, offered as an e-mail link.
     pub email: String,
     pub layout: Layout,
+    pub design: Design,
     /// The photo on the cover, by its place in `photos`; the first by default.
     pub cover: usize,
     /// Each photo's id, by its place in `photos`, which a client's favorites
@@ -73,6 +104,7 @@ impl Default for Options {
             author: String::new(),
             email: String::new(),
             layout: Layout::Masonry,
+            design: Design::Light,
             cover: 0,
             ids: Vec::new(),
         }
@@ -98,6 +130,7 @@ struct Data<'a> {
     author: &'a str,
     email: &'a str,
     layout: Layout,
+    design: Design,
     cover: usize,
     photos: &'a [Photo],
 }
@@ -151,6 +184,7 @@ pub fn build(photos: &[PathBuf], out: &Path, options: &Options) -> Result<Vec<Ph
         author: &options.author,
         email: &options.email,
         layout: options.layout,
+        design: options.design,
         cover: options.cover,
         photos: &photos,
     };
@@ -297,6 +331,10 @@ fn page(data: &Data) -> Result<String> {
     Ok(include_str!("../assets/index.html")
         .replace("{{TITLE}}", &escape(data.title))
         .replace("{{COVER}}", &escape(&cover.name))
+        .replace(
+            "{{DESIGN}}",
+            &serde_json::to_string(&data.design)?.replace('"', ""),
+        )
         .replace("{{DATA}}", &json))
 }
 
@@ -377,13 +415,14 @@ fn deliver(cx: &Context, mut delivery: Delivery) -> Result<ExportEnded, RemoteEr
             .filter(|v| !v.is_empty())
             .map(str::to_string)
     };
-    let layout = match begin.option_str("layout") {
-        Some(layout) => layout
-            .to_ascii_lowercase()
-            .parse()
-            .map_err(|e| RemoteError::new(ErrorCode::InvalidRequest, format!("{e:#}")))?,
-        None => Layout::Masonry,
-    };
+    let choice = |id: &str| begin.option_str(id).map(str::to_ascii_lowercase);
+    let invalid = |e: anyhow::Error| RemoteError::new(ErrorCode::InvalidRequest, format!("{e:#}"));
+    let layout = choice("layout")
+        .map_or(Ok(Layout::Masonry), |v| v.parse())
+        .map_err(invalid)?;
+    let design = choice("design")
+        .map_or(Ok(Design::Light), |v| v.parse())
+        .map_err(invalid)?;
     let name = folder
         .file_name()
         .map(|n| n.to_string_lossy().into_owned())
@@ -394,6 +433,7 @@ fn deliver(cx: &Context, mut delivery: Delivery) -> Result<ExportEnded, RemoteEr
         author: text("author").unwrap_or_default(),
         email: text("email").unwrap_or_default(),
         layout,
+        design,
         cover: cover(&files),
         ids: files.iter().map(|f| f.photo_uuid.clone()).collect(),
     };
@@ -476,6 +516,7 @@ mod tests {
         ];
         let options = Options {
             title: "Ania & Tomek </script>".into(),
+            design: Design::Split,
             ..Options::default()
         };
         let built = build(&photos, out.path(), &options).unwrap();
@@ -502,6 +543,7 @@ mod tests {
         assert_eq!(thumb, (800, 533));
         let html = fs::read_to_string(out.path().join("index.html")).unwrap();
         assert!(html.contains("<title>Ania &amp; Tomek &lt;/script&gt;</title>"));
+        assert!(html.contains(r#"<body class="design-split">"#));
         assert!(
             !html.contains("Tomek </script>"),
             "the title can't end the data script"

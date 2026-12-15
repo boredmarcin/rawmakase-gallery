@@ -11,6 +11,7 @@ The gallery is plain HTML, CSS and JavaScript in a `gallery` folder beside the e
    - **Title**: empty uses the export folder's name.
    - **Date**: empty uses when the photos were taken.
    - **Author** and **Contact e-mail**: on the cover, and where favorites are sent.
+   - **Design**: Light (white, a full-screen cover), Dark, Classic (warm white, a serif title in the middle of the cover), Split (the cover photo on one half, the title beside it) or Minimal (no cover photo).
    - **Layout**: Masonry, Grid or Column.
 3. Export JPEGs. The photo with the yellow label is the cover; without one, the first photo is.
 
@@ -23,7 +24,7 @@ cargo rawmakase build
 cargo rawmakase package
 ```
 
-`rawmakase-gallery-cli <folder> -o <out> --title … --layout masonry|grid|column` builds a gallery from a folder of JPEGs without RAWmakase.
+`rawmakase-gallery-cli <folder> -o <out> --title … --layout masonry|grid|column --design light|dark|classic|split|minimal` builds a gallery from a folder of JPEGs without RAWmakase.
 
 ## License
 

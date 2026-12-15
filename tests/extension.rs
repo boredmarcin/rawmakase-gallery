@@ -24,7 +24,8 @@ fn begin(folder: Option<&Path>) -> ExportBegin {
         folder: folder.map(Path::to_path_buf),
         count: 2,
         options: serde_json::from_value(serde_json::json!({
-            "title": "", "subtitle": "", "author": "Marcin", "email": "", "layout": "Grid"
+            "title": "", "subtitle": "", "author": "Marcin", "email": "", "layout": "Grid",
+            "design": "Dark"
         }))
         .unwrap(),
     }
@@ -103,6 +104,7 @@ fn a_delivery_builds_the_gallery_beside_the_photos() {
         "the yellow photo is the cover"
     );
     assert!(html.contains(r#""author":"Marcin""#) && html.contains(r#""layout":"grid""#));
+    assert!(html.contains(r#"<body class="design-dark">"#));
     // In the export's order, favorites kept by the UUID where there is one.
     let a = html.find(r#""name":"a.jpg""#).unwrap();
     let b = html.find(r#""name":"b.jpg""#).unwrap();

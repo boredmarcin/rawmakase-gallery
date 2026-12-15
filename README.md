@@ -6,7 +6,7 @@ The gallery is plain HTML, CSS and JavaScript in a `gallery` folder beside the e
 
 ## Use
 
-1. Install the `.rmext` from Preferences > Extensions > Add Extension > From File….
+1. In RAWmakase, Preferences > Extensions > Add Extension > From GitHub… with `https://github.com/boredmarcin/rawmakase-gallery` (or `rawmakase extensions install https://github.com/boredmarcin/rawmakase-gallery`). A `.rmext` from the releases installs with Add Extension > From File… as well.
 2. In Export…, choose Send To > Web Gallery and fill in its options:
    - **Title**: empty uses the export folder's name.
    - **Date**: empty uses when the photos were taken.

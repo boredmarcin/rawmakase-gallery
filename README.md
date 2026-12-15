@@ -14,7 +14,7 @@ The gallery is plain HTML, CSS and JavaScript in a `gallery` folder beside the e
    - **Layout**: Masonry, Grid or Column.
 3. Export JPEGs. The photo with the yellow label is the cover; without one, the first photo is.
 
-Needs RAWmakase with export destinations (extension api 4).
+Needs RAWmakase 0.9 or later (extension api 4).
 
 ## Build
 

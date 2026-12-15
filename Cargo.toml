@@ -6,7 +6,7 @@ description = "Builds a static web gallery from exported JPEGs"
 license = "MIT"
 
 [dependencies]
-rawmakase-extension = { git = "https://github.com/m-stanczak/rawmakase", branch = "export-destination" }
+rawmakase-extension = { git = "https://github.com/pch/rawmakase", branch = "main" }
 anyhow = "1"
 image = { version = "0.25", default-features = false, features = ["jpeg"] }
 serde = { version = "1", features = ["derive"] }
